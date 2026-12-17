@@ -22,6 +22,7 @@ The frontend serves the game interface and wallet integration. The backend provi
 
 - Node.js 18 or later and npm
 - PostgreSQL 13 or later
+- Docker with the Compose plugin and `curl` (for the full-stack smoke test)
 - Rust and Cargo (only needed to build or test the contracts)
 - GNU Make (optional; commands below can also be run from each package)
 
@@ -64,6 +65,19 @@ npm run dev:frontend
 ```
 
 The API listens on [http://localhost:3001](http://localhost:3001), and the web app is at [http://localhost:3000](http://localhost:3000). In non-production development, API documentation is available at [http://localhost:3001/docs](http://localhost:3001/docs). Install Freighter in your browser to exercise wallet features.
+
+### Full-stack smoke test
+
+Build and start PostgreSQL, Redis, the API, and the frontend with one command,
+then wait for their Compose health checks and verify the API and frontend over
+HTTP:
+
+```bash
+make smoke-test
+```
+
+The services remain running after the checks pass. Stop them with
+`docker compose down`; named database and Redis volumes are preserved.
 
 ### Contracts
 
