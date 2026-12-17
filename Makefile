@@ -22,6 +22,7 @@ SHELL            := /bin/bash
 .PHONY: help install install-frontend install-backend \
         dev dev-backend dev-frontend dev-all dev-stop \
         test test-frontend test-backend test-backend-e2e \
+        smoke-test \
         contracts.build contracts.test contracts.fmt contracts.fmt-check \
         lint lint-frontend lint-backend \
         fmt fmt-backend \
@@ -82,6 +83,9 @@ test-backend: ## Run NestJS unit tests with coverage (mirrors CI)
 
 test-backend-e2e: ## Run NestJS E2E tests
 	cd $(BACKEND_DIR) && npm run test:e2e
+
+smoke-test: ## Build and smoke-test the Docker Compose full stack
+	bash scripts/smoke-test.sh
 
 # ---------- Contracts ----------
 contracts.build: ## Compile Soroban (Rust) contracts to wasm
