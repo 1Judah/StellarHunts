@@ -1,5 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
+import { PuzzleDifficulty } from '../puzzle-difficulty.enum';
 
 export class CreatePuzzleDto {
   @ApiProperty({ example: 'Puzzle Title' })
@@ -13,10 +20,10 @@ export class CreatePuzzleDto {
   @IsNotEmpty()
   description: string;
 
-  @ApiProperty({ example: 'easy', enum: ['easy', 'medium', 'hard'] })
-  @IsString()
+  @ApiProperty({ example: 'easy', enum: PuzzleDifficulty })
+  @IsEnum(PuzzleDifficulty)
   @IsNotEmpty()
-  difficulty: string;
+  difficulty: PuzzleDifficulty;
 
   @ApiPropertyOptional({ example: 'This is a hint' })
   @IsOptional()
