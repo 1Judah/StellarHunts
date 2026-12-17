@@ -4,9 +4,15 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  Check,
 } from 'typeorm';
+import { PuzzleDifficulty } from './puzzle-difficulty.enum';
 
 @Entity('puzzles')
+@Check(
+  'CHK_PUZZLES_DIFFICULTY',
+  `"difficulty" IN ('easy', 'medium', 'hard', 'expert')`,
+)
 export class Puzzle {
   @PrimaryGeneratedColumn('uuid') // Changed from auto-increment to UUID
   id: string;
@@ -18,7 +24,7 @@ export class Puzzle {
   description: string;
 
   @Column({ length: 50 })
-  difficulty: string;
+  difficulty: PuzzleDifficulty;
 
   @Column({ nullable: true })
   hint?: string;
